@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planejamento Estratégico - Andrea Tagliaferro | INTEGR8</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        integr8: {
+                            cyan: '#1F9A9D',
+                            light: '#E2F2F3',
+                            accent: '#4CB5B7',
+                            soft: '#F8FAFC',
+                            slate: '#F1F5F9',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --integr8-cyan: #1F9A9D;
+            --liquid-glass: rgba(255, 255, 255, 0.75);
+        }
+
+        body {
+            background-color: #FFFFFF;
+            color: #0F172A;
+            -webkit-font-smoothing: antialiased;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .liquid-glass {
+            background: var(--liquid-glass);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.06);
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-bg {
+            background: linear-gradient(to right, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.5) 40%, rgba(255, 255, 255, 0) 100%),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.6) 75%, rgba(255, 255, 255, 1) 100%),
+                url('hero_andrea.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .vision-bg {
+            background: linear-gradient(to top, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.85) 35%, rgba(255, 255, 255, 0.2) 65%, rgba(255, 255, 255, 0.8) 100%),
+                url('vision_andrea.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .mobile-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #F1F5F9, #E2E8F0, #F1F5F9, transparent);
+            margin: 70px 0;
+        }
+
+        .meta-tag {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(31, 154, 157, 0.3);
+            color: #1F9A9D;
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .text-legible {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 10px rgba(255, 255, 255, 0.8), 0 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        @media print {
+            @page {
+                size: a4 portrait;
+                margin: 0;
+            }
+
+            body {
+                background-color: #F1F5F9 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Manter o design idêntico ao celular (WYSIWYG) */
+            .mobile-container {
+                max-width: 480px !important;
+                width: 480px !important;
+                margin: 0 auto !important;
+                background-color: #FFFFFF !important;
+                box-shadow: none !important;
+            }
+
+            /* Garantir que TODOS os elementos renderizem mesmo se não houver scroll (IntersectionObserver issue) */
+            .fade-in-up {
+                opacity: 1 !important;
+                transform: translateY(0) !important;
+                visibility: visible !important;
+            }
+
+            /* Blindagem apenas contra blocos inteiros sendo cortados */
+            .liquid-glass,
+            .bg-amber-50,
+            .section-divider {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            /* Títuolos e divisores não devem ficar órfãos */
+            header,
+            h2,
+            h3 {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+
+            /* Backgrounds e efeitos Liquid Glass impressos fielmente */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50">
+
+    <div class="mobile-container overflow-hidden shadow-2xl">
+
+        <!-- Header / Hero Section -->
+        <header class="hero-bg h-[85vh] flex flex-col justify-between py-12 px-8 relative">
+            <div class="relative z-10 flex justify-between items-start">
+                <div class="logo-box">
+                    <!-- Adjusted path to common logo file in desktop directory -->
+                    <img src="logo_integr8_transparent.png" alt="Integr8 Logo" class="w-24 h-auto drop-shadow-md">
+                </div>
+                <div class="meta-tag backdrop-blur-md">Confidencial</div>
+            </div>
+
+            <div class="relative z-10 space-y-6 mb-12 fade-in-up">
+                <h1
+                    class="font-serif text-[3.2rem] leading-[1.05] font-bold text-slate-950 tracking-tight text-legible">
+                    Andrea <br><span class="italic text-integr8-cyan font-normal">Tagliaferro</span>
+                </h1>
+                <div class="h-[2px] w-20 bg-integr8-cyan/80 shadow-[0_0_8px_white]"></div>
+                <p class="text-slate-900 font-bold text-[14px] leading-relaxed uppercase tracking-[0.3em] text-legible">
+                    Planejamento Nutricional <br>
+                    <span class="text-slate-700 font-extrabold italic">Lapidação Metabólica</span>
+                </p>
+                <div class="flex items-center gap-2 mt-4">
+                    <div class="w-2.5 h-2.5 rounded-full bg-integr8-cyan animate-pulse shadow-[0_0_5px_#1F9A9D]"></div>
+                    <span
+                        class="text-integr8-cyan font-black text-[11px] tracking-widest uppercase italic bg-white/80 px-3 py-1 rounded-full border border-integr8-cyan/20">A
+                        Estratégia dos 62kg</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="px-8 pb-20">
+
+            <!-- Intro / Greeting -->
+            <section class="fade-in-up pt-12">
+                <h2 class="font-serif text-4xl text-slate-900 mb-8 italic">Oi Andrea,</h2>
+                <div class="text-[15.5px] text-slate-600 font-light leading-relaxed space-y-6">
+                    <p>
+                        Cruzei os dados da sua avaliação física (InBody) anterior com as projeções de emagrecimento
+                        calculadas por meio de diversas ferramentas avançadas. O InBody mostrava que naquela época você
+                        tinha 53,2 kg de Massa Livre de Gordura e 20,2% de Gordura Corporal. Porém, se considerarmos as
+                        suas medidas atuais, o seu percentual de gordura de hoje está girando em torno de <strong
+                            class="text-slate-900 border-b-[3px] border-integr8-cyan/10 pb-0.5">24%</strong>. Lembre-se
+                        que as calculadoras fornecem dados aproximados, e conforme formos registrando todos os dados,
+                        teremos valores mais próximos da realidade.
+                    </p>
+                    <p>
+                        A meta anterior de 60 kg que eu tinha proposto talvez era muito agressiva. Então, achei melhor
+                        estabelecer a meta de chegarmos aos <strong class="text-integr8-cyan font-bold">62 kg</strong>.
+                        Ao atingir esse resultado, iremos avaliar os seus biofeedbacks (energia, humor, fome), a
+                        estética e as medidas. Se você estiver satisfeita e os biofeedbacks estiverem OK, podemos
+                        estabilizar o peso e iniciar o protocolo de dieta reversa, subindo as calorias aos poucos,
+                        semanalmente, até atingir a caloria de manutenção.
+                    </p>
+                    <p>
+                        Manteremos isso por um tempo para o corpo se recuperar e se adaptar à nova realidade. A partir
+                        daí, você decide a próxima fase de planejamento: se vai querer manter o que conquistou e aí
+                        faremos um processo de Dieta Reversa, onde iremos subindo as calorias gradativamente para te
+                        levar às calorias de manutenção; ou fazer um novo ciclo de cutting (para secar mais) ou focar em
+                        um leve aumento de massa muscular seco.
+                    </p>
+
+                    <div class="py-6">
+                        <div class="liquid-glass p-8 border-l-4 border-integr8-cyan bg-white/40">
+                            <p class="text-lg font-serif italic text-slate-800 leading-relaxed mb-0">
+                                "O nosso foco principal agora será essa <span
+                                    class="font-bold border-b-2 border-integr8-cyan/20">Fase de Lapidação
+                                    Metabólica</span>. Vamos secar o máximo que der, afinar sua pele e deixar seus
+                                músculos mais aparentes, usando a balança apenas como uma bússola."
+                            </p>
+                        </div>
+                    </div>
+
+                    <p>
+                        Para garantir a precisão, faremos duas semanas de controle. Essa fase iniciará na <strong
+                            class="text-integr8-cyan">segunda-feira, dia 1 de março</strong>, e finaliza no dia 14 de
+                        março. Trabalharemos com uma base de 1.700 calorias. Ao longo dessas semanas, teremos uma ideia
+                        apurada do que realmente acontecerá no seu metabolismo para ajustar o planejamento definitivo
+                        para as próximas 16 semanas.
+                    </p>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <!-- Diagnostico Section -->
+            <section class="fade-in-up space-y-12">
+                <header class="space-y-3">
+                    <p class="text-[10px] uppercase tracking-[0.4em] text-integr8-cyan font-bold">Métricas Iniciais</p>
+                    <h2 class="font-serif text-[2.2rem] leading-tight text-slate-900 font-bold">O Seu Diagnóstico Real e
+                        o Efeito Final de Semana</h2>
+                </header>
+
+                <div class="space-y-4">
+                    <div class="liquid-glass p-7">
+                        <h4 class="text-[11px] font-bold text-integr8-cyan uppercase tracking-widest mb-4">Taxa
+                            Metabólica Basal (TMB)</h4>
+                        <p class="text-[14.5px] text-slate-600 font-light leading-relaxed">
+                            Apesar da avaliação antiga mostrar 1.519 kcal, a análise prática e o cruzamento com
+                            ferramentas nos mostram que sua TMB real deve estar girando entre 1.300 e 1.500 calorias.
+                            <strong class="text-slate-900">Vamos nos basear em torno de 1.400 calorias.</strong>
+                        </p>
+                    </div>
+
+                    <div class="liquid-glass p-7 border-l-4 border-slate-900">
+                        <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-4">Gasto Energético
+                            (TDEE)</h4>
+                        <p class="text-[14.5px] text-slate-600 font-light leading-relaxed">
+                            Adicionará entre 500 a 600 calorias em cima da taxa basal, resultando em um gasto de <strong
+                                class="text-slate-900 text-lg font-serif italic">1.800 a 1.900</strong> calorias por
+                            dia.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-[15px] text-slate-600 font-light leading-relaxed space-y-6 px-1">
+                    <p>
+                        Isso acontece porque o seu corpo reflete a sua rotina atual. Você come menos durante a semana
+                        devido à correria, mas pode estar compensando a restrição nos finais de semana (eventos sociais,
+                        lazer), elevando a média calórica.
+                    </p>
+                    <div
+                        class="bg-amber-50/50 p-7 rounded-2xl border-l-[6px] border-amber-300 text-slate-700 italic relative overflow-hidden">
+                        <p class="relative z-10 leading-relaxed">
+                            Isso faz com que seu peso fique travado na casa dos 64 a 66 kg. Para quebrar esse platô e
+                            buscar os 62 kg de forma sustentável, <strong>precisamos de constância.</strong>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <!-- Metas e Macros -->
+            <section class="fade-in-up space-y-12">
+                <header class="space-y-2">
+                    <p class="text-[10px] uppercase tracking-widest text-slate-400 font-medium">Controle: 01/03 a 14/03
+                    </p>
+                    <h2 class="font-serif text-4xl text-slate-900 font-bold">Suas Metas e a Flexibilidade</h2>
+                </header>
+
+                <div class="space-y-4">
+                    <div class="liquid-glass p-7 flex items-center justify-between">
+                        <div>
+                            <span
+                                class="text-[10px] uppercase tracking-widest text-slate-500 block mb-2 font-bold">Monitoramento
+                                Calórico</span>
+                            <span class="font-serif text-4xl text-slate-900">1.700 <span
+                                    class="text-sm font-sans text-slate-400 uppercase">kcal</span></span>
+                        </div>
+                    </div>
+
+                    <div class="liquid-glass p-7 border-l-[6px] border-integr8-cyan bg-integr8-cyan/[0.03]">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="text-[11px] font-bold text-integr8-cyan uppercase tracking-widest">Alvo Proteico
+                            </h4>
+                            <span
+                                class="text-[9px] font-bold text-white bg-integr8-cyan px-2 py-0.5 rounded italic">INEGOCIÁVEL</span>
+                        </div>
+                        <div class="flex justify-between items-baseline">
+                            <span class="font-serif text-5xl text-slate-900">128g</span>
+                            <span class="text-[11px] text-integr8-cyan font-bold uppercase tracking-wider">Margem:
+                                118g–138g</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="liquid-glass p-6">
+                            <span
+                                class="text-[9px] uppercase tracking-widest text-slate-400 block mb-3 font-bold">Gorduras</span>
+                            <span class="font-serif text-3xl text-slate-800">57g</span>
+                        </div>
+                        <div class="liquid-glass p-6 border-l-integr8-cyan/10">
+                            <span
+                                class="text-[9px] uppercase tracking-widest text-slate-400 block mb-3 font-bold">Carboidratos</span>
+                            <span class="font-serif text-3xl text-slate-800 italic">Livre</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <!-- Treinos e Reducao -->
+            <section class="fade-in-up space-y-16">
+                <header class="space-y-3">
+                    <p class="text-[10px] uppercase tracking-[0.4em] text-integr8-cyan font-bold">Protocolo de Treino
+                    </p>
+                    <h2 class="font-serif text-3xl text-slate-900 font-bold">Estratégia Presencial</h2>
+                </header>
+
+                <div class="space-y-10">
+                    <div class="flex gap-8 items-start">
+                        <div
+                            class="w-12 h-12 shrink-0 bg-slate-900 rounded-2xl flex items-center justify-center text-white font-serif italic text-xl shadow-lg ring-8 ring-slate-50">
+                            1</div>
+                        <div>
+                            <h4 class="text-slate-900 font-bold text-sm mb-3 tracking-widest uppercase">Refeições
+                                Pré-Treino</h4>
+                            <p class="text-[14.5px] text-slate-600 font-light leading-relaxed">Mantenha o café
+                                pré-treino que você já está acostumada e registre tudo no app. O simples fato de ter
+                                algo no estômago já melhora seu conforto e percepção de energia.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-8 items-start">
+                        <div
+                            class="w-12 h-12 shrink-0 bg-slate-900 rounded-2xl flex items-center justify-center text-white font-serif italic text-xl shadow-lg ring-8 ring-slate-50">
+                            2</div>
+                        <div>
+                            <h4 class="text-slate-900 font-bold text-sm mb-3 tracking-widest uppercase">Pós-Treino e
+                                Janta</h4>
+                            <p class="text-[14.5px] text-slate-600 font-light leading-relaxed italic font-medium">
+                                Deverão ser as que têm a maior concentração de carboidratos para você ter energia
+                                intramuscular e render bem no treino.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-8 items-start">
+                        <div
+                            class="w-12 h-12 shrink-0 bg-slate-900 rounded-2xl flex items-center justify-center text-white font-serif italic text-xl shadow-lg ring-8 ring-slate-50">
+                            3</div>
+                        <div>
+                            <h4 class="text-slate-900 font-bold text-sm mb-3 tracking-widest uppercase">Proteína
+                                Constante</h4>
+                            <p class="text-[14.5px] text-slate-600 font-light leading-relaxed">Distribuição de
+                                proteínas: tente dividir o total igualmente em todas as refeições. Isso garante que seus
+                                músculos tenham sempre os materiais necessários para se recuperar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-20">
+                    <div class="liquid-glass p-8 space-y-12">
+                        <h3 class="font-serif text-3xl text-slate-900 text-center font-bold">A Tabela de Redução</h3>
+                        <div class="relative space-y-12 pl-8 border-l border-slate-200">
+                            <div class="relative">
+                                <div
+                                    class="absolute -left-[41px] top-1 w-5 h-5 bg-integr8-cyan rounded-full ring-4 ring-integr8-cyan/10">
+                                </div>
+                                <h5 class="text-sm font-bold text-slate-900 uppercase tracking-widest">Fase 1: Controle
+                                    (Início)</h5>
+                                <p class="text-[12px] text-slate-500 font-medium mt-1 italic uppercase">01 a 14 de Março
+                                </p>
+                                <p class="text-[13.5px] text-slate-600 font-light mt-3 leading-relaxed">Validação do seu
+                                    metabolismo e adesão. Trabalharemos com as 1.700 calorias determinadas.</p>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute -left-[41px] top-1 w-5 h-5 bg-slate-200 rounded-full"></div>
+                                <h5 class="text-sm font-bold text-slate-800 uppercase tracking-widest">Fase 3: Ajuste
+                                    Nível 1</h5>
+                                <p class="text-[13.5px] text-slate-600 font-light mt-3 leading-relaxed">Acionada caso o
+                                    peso ou medidas travem na avaliação quinzenal. Redução de
+                                    <strong>carboidratos</strong> ou aumento de atividade.
+                                </p>
+                            </div>
+                            <div class="relative">
+                                <div
+                                    class="absolute -left-[41px] top-1 w-5 h-5 bg-integr8-cyan rounded-full shadow-[0_0_15px_#1F9A9D]">
+                                </div>
+                                <h5 class="text-sm font-bold text-integr8-cyan uppercase tracking-widest italic">
+                                    Lapidação (Meta 62 kg)</h5>
+                                <p class="text-[12px] text-slate-500 font-medium mt-1 italic uppercase">Previsão:
+                                    04/07/2026</p>
+                                <p
+                                    class="text-[13.5px] text-slate-600 font-light mt-3 leading-relaxed font-medium text-slate-800">
+                                    Pausa estratégica para avaliação estética final e definição dos próximos passos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <!-- 8 Pilares Section (FULLY UNABRIDGED) -->
+            <section class="fade-in-up space-y-12">
+                <header class="text-center space-y-4">
+                    <p class="text-[11px] uppercase tracking-[0.5em] text-integr8-cyan font-bold">Metodologia Integr8
+                    </p>
+                    <h2 class="font-serif text-4xl text-slate-900 font-bold uppercase tracking-tight">Os 8 Pilares de
+                        Sucesso</h2>
+                    <p class="text-xs text-slate-400 font-medium px-4 leading-relaxed">Os pontos abaixo são o nosso
+                        termômetro e estão ordenados por nível de importância:</p>
+                </header>
+
+                <div class="space-y-6">
+                    <div class="liquid-glass p-7 border-l-[6px] border-integr8-cyan">
+                        <div class="flex items-baseline gap-4 mb-4">
+                            <span class="text-integr8-cyan font-serif italic text-3xl">01</span>
+                            <h4 class="text-[13px] font-bold text-slate-900 uppercase tracking-[0.2em] leading-tight">
+                                Treino com Progressão de Carga Constante</h4>
+                        </div>
+                        <p class="text-[14.5px] text-slate-600 font-light leading-relaxed">
+                            A adesão >90% a todos os treinos é inegociável para a manutenção da sua massa magra. Para
+                            progredir, foque primeiro em aumentar o número de repetições (até o teto previsto no app);
+                            só após dominar as repetições, aumente o peso nas máquinas e implementos.
+                        </p>
+                    </div>
+
+                    <div class="liquid-glass p-7">
+                        <div class="flex items-baseline gap-4 mb-4">
+                            <span class="text-slate-300 font-serif italic text-3xl">02</span>
+                            <h4 class="text-[13px] font-bold text-slate-900 uppercase tracking-[0.2em] leading-tight">
+                                Nutrição (Registro de Todos os Alimentos)</h4>
+                        </div>
+                        <p class="text-[14.5px] text-slate-600 font-light leading-relaxed">
+                            Absolutamente tudo deverá ser pesado e registrado no app, inclusive as refeições fora da
+                            dieta base (eventos sociais). <strong>O registro NÃO é para JULGAMENTO</strong>, mas para
+                            dar contexto real sobre o que precisa ser ajustado.
+                        </p>
+                    </div>
+
+                    <div class="liquid-glass p-7">
+                        <div class="flex items-baseline gap-4 mb-4">
+                            <span class="text-slate-300 font-serif italic text-3xl">03</span>
+                            <h4 class="text-[13px] font-bold text-slate-900 uppercase tracking-[0.2em] leading-tight">
+                                Estratégia fora de casa</h4>
+                        </div>
+                        <p class="text-[14.5px] text-slate-600 font-light leading-relaxed">
+                            Use a estratégia de tirar fotos do cardápio e do prato (com a sua mão ao lado como
+                            referência para a porção). Você pode buscar fotos do prato e do cardápio no Google Places
+                            antes de ir ao restaurante para programar e registrar no app, o que ajuda a não fugir da sua
+                            programação.
+                        </p>
+                    </div>
+
+                    <div class="liquid-glass p-7">
+                        <div class="flex items-baseline gap-4 mb-4">
+                            <span class="text-slate-300 font-serif italic text-3xl">04</span>
+                            <h4 class="text-[13px] font-bold text-slate-900 uppercase tracking-[0.2em] leading-tight">
+                                Passos Diários</h4>
+                        </div>
+                        <p class="text-[14.5px] text-slate-600 font-light leading-relaxed">
+                            Apenas faça o registro via celular ou smartwatch. O objetivo é entender a sua realidade
+                            atual e nível de disposição, não forçar uma mudança de rotina agora.
+                        </p>
+                    </div>
+
+                    <div class="liquid-glass p-7">
+                        <div class="flex items-baseline gap-4 mb-4">
+                            <span class="text-slate-300 font-serif italic text-3xl">05</span>
+                            <h4 class="text-[13px] font-bold text-slate-900 uppercase tracking-[0.2em] leading-tight">
+                                Hidratação</h4>
+                        </div>
+                        <p class="text-[14.5px] text-slate-600 font-light leading-relaxed">
+                            Começaremos com o foco nos 30 ml por kg corporal iniciais (aprox. 2 Litros por dia). Bater
+                            essa meta é fundamental para a melhora na qualidade da sua pele e diminuição da celulite.
+                        </p>
+                    </div>
+
+                    <div class="liquid-glass p-7 border-l-[6px] border-integr8-cyan">
+                        <div class="flex items-baseline gap-4 mb-4">
+                            <span class="text-integr8-cyan font-serif italic text-3xl">06</span>
+                            <h4 class="text-[13px] font-bold text-slate-900 uppercase tracking-[0.2em] leading-tight">
+                                Pesagem Corporal Diária no App</h4>
+                        </div>
+                        <p class="text-[14.5px] text-slate-600 font-light leading-relaxed">
+                            Pese-se todos os dias logo ao acordar, em jejum e após ir ao banheiro, e registre o valor. O
+                            que importa é a tendência de queda dos últimos 15 dias, e não a flutuação diária.
+                        </p>
+                    </div>
+
+                    <div class="liquid-glass p-7">
+                        <div class="flex items-baseline gap-4 mb-4">
+                            <span class="text-slate-300 font-serif italic text-3xl">07</span>
+                            <h4 class="text-[13px] font-bold text-slate-900 uppercase tracking-[0.2em] leading-tight">
+                                Fotos Semanais</h4>
+                        </div>
+                        <p class="text-[14.5px] text-slate-600 font-light leading-relaxed">
+                            O espelho mostra o que a balança esconde (mudança na composição do corpo). As fotos nos
+                            ajudarão a perceber isso e afetarão os ajustes nos seus treinos.
+                        </p>
+                    </div>
+
+                    <div class="liquid-glass p-7">
+                        <div class="flex items-baseline gap-4 mb-4">
+                            <span class="text-slate-300 font-serif italic text-3xl">08</span>
+                            <h4 class="text-[13px] font-bold text-slate-900 uppercase tracking-[0.2em] leading-tight">
+                                Check-ins com Medidas Semanais</h4>
+                        </div>
+                        <p class="text-[14.5px] text-slate-600 font-light leading-relaxed">
+                            A aferição será feita presencialmente, todas as quartas-feiras no treino, para garantir a
+                            máxima precisão no monitoramento.
+                        </p>
+                    </div>
+
+                    <div class="liquid-glass p-7 border-l-[6px] border-integr8-cyan">
+                        <div class="flex items-baseline gap-4 mb-4">
+                            <span class="text-integr8-cyan font-serif italic text-3xl">09</span>
+                            <h4 class="text-[13px] font-bold text-slate-900 uppercase tracking-[0.2em] leading-tight">
+                                Sono de Qualidade</h4>
+                        </div>
+                        <p class="text-[14.5px] text-slate-600 font-light leading-relaxed">
+                            Tente manter 7 a 8 horas de sono. Comece a aplicar um protocolo de higiene do sono aos
+                            poucos (reduzir telas antes de deitar). O sono ruim aumenta o cortisol, que está relacionado
+                            ao travamento da queima de gordura.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Final Vision Section -->
+        <section class="vision-bg h-[100vh] flex flex-col justify-end p-8 mt-12 relative fade-in-up">
+            <div class="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-white via-white/95 to-transparent">
+            </div>
+            <div class="absolute inset-x-0 top-0 h-[35%] bg-gradient-to-b from-white via-white/60 to-transparent"></div>
+
+            <div class="relative z-10 text-center mb-16 px-4">
+                <p
+                    class="text-[12px] uppercase tracking-[0.5em] text-integr8-cyan font-black mb-8 bg-white/60 inline-block px-5 py-1.5 rounded-full border border-integr8-cyan/20 text-legible">
+                    Seu Objetivo em Foco</p>
+
+                <h2 class="font-serif text-[3.2rem] text-slate-950 font-bold leading-[1.1] mb-10 text-legible">
+                    Confiança <br><span class="italic font-normal">e Resultado.</span>
+                </h2>
+
+                <div class="bg-white/50 backdrop-blur-md p-6 rounded-[2.5rem] border border-white shadow-xl mb-16">
+                    <p class="font-serif text-[1.7rem] italic text-slate-900 leading-tight">
+                        "A inteligência dos dados a serviço da sua melhor forma."
+                    </p>
+                </div>
+
+                <div class="text-[11.5px] uppercase tracking-[0.25em] text-slate-500 font-extrabold text-legible">
+                    Planejamento Andrea Tagliaferro<br>
+                    <span class="text-slate-400 font-bold">© 2026 Integr8 Fitness</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -20px 0px"
+            });
+
+            document.querySelectorAll('.fade-in-up').forEach((elem) => {
+                observer.observe(elem);
+            });
+        });
+    </script>
+</body>
+
+</html>
